@@ -1,0 +1,23 @@
+{
+  "name": "gdx2-wheel6",
+  "version": "0.1.0",
+  "description": "Interactive exploded view of the lift and handoff turret · 六号轮提升交接教学拆解",
+  "private": true,
+  "license": "MIT",
+  "repository": "github:wanchangz/gdx2-wheel6",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/view.test.mjs && node build.mjs --check"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "gltf-validator": "2.0.0-dev.3.10"
+  }
+}
