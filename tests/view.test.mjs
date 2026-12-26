@@ -201,6 +201,30 @@ test('101 disassembly positions, matched fasteners and separated rotor parts', (
   }
 });
 
+test('naming a destination does not light its port during a turn', () => {
+  const state = pose(.253);
+  assert.equal(state.label, '转至 04');
+  assert.equal(state.station, null);
+});
+
+test('the active station matches the tracked pocket in full and detail playback', () => {
+  const pocket = byRole('pocket').find(n => n.extras.station === stations[0]);
+  const angle = axis(vertices(pocket).slice(0, 72));
+  for (const slow of [false, true]) {
+    for (let j = 0; j <= 1000; j++) {
+      const state = pose(j / 1000, slow);
+      if (!Number.isInteger(state.turn / 45)) {
+        assert.equal(state.station, null);
+        continue;
+      }
+      assert.equal(state.station, stations[0] - state.turn / 45);
+      const {spin} = transform(pocket.extras, 0, state);
+      near(diff(angle + spin * 180 / Math.PI, stationInfo(state.station).angle), 0, 1e-5);
+    }
+  }
+  assert.equal(pose(1).station, 7);
+});
+
 for (const slow of [false,true]) test((slow?'Detail':'Full')+' motion along 1001 positions', () => {
   let previous = 0;
   const dwells = new Set();
